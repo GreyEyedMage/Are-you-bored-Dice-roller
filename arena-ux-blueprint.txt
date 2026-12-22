@@ -1,0 +1,160 @@
+ARE YOU BORED? — UX BLUEPRINT AND BUILD CHECKLIST
+
+Purpose
+Expand the existing silent, pauseable dwarf auto-fighter in Adventurer’s Dice. Give players meaningful decisions between fights: earn coins, choose gear, practice, challenge the next boss, or restart with permanent rewards. Keep the existing arena recognizable. This is a planning document. Treat example prices, percentages, training times, and the weapon catalog order as playtest inputs.
+
+First build status
+The expanded progression covers all 20 living-arena fights with payouts and weapon recommendations. Arena weapons have six practice levels. The Shop sells early weapons in sequence from day one. Each purchase requires Level 3 training on the previous weapon, starting with Blade of Grass. Hard Stick also requires mastering two carrots in one swing and costs 800 coins. Winning fight 5 opens the Club, Wooden Sword, and Potato Patch for that run. The Goblin Fighter still offers the Rusty Axe or Battered Shield choice alongside his permanent Training Pennant. Arena losses can be recovered by giving up half your current coins. Existing entries remain paid and the player can improve before retrying. Fight 6 onward uses opposed rolls with a weapon practice modifier.
+The current collection shows only earned rewards. Browse All Permanent Rewards opens the catalog and its filters. The build includes five first-win boss rewards, 16 Lucky Candies, and the ranked Grower’s Almanac. Slym’s first win permanently unlocks Train to Max, which advances ranks automatically. Training Wraps now grant 25% extra credit for one swing apiece, with stacking stock and purchase receipts.
+Existing saves gain access to the new areas when the arena opens. A pre-expansion fight is saved and paused during migration, with its original attack rules until the attempt ends. Previously cleared bosses retain their progress and permanent milestones.
+
+1. Decisions to build around
+
+- All encounters are bosses. Fights 5, 10, 15, 25, 30, and 35 are superbosses. The DMs at 20 and 40 are final bosses.
+- The first two clears end at fight 20. Beating fight 20 a third time opens fights 21–40 in that run. An early retirement earns replay benefits but does not count as a clear.
+- Aim for about three hours of unpaused play to the first clear with some shop extras. A replay after retiring is faster. Maxing every optional purchase or grinding for Lucky Finds can take longer. Measure harvesting, training, and combat separately before tuning the full game.
+- Harvesting, training, and fights are automatic once started. The player chooses the activity and when to continue. While harvesting or training, offer Return to Character · Keep working alongside Pause & return to Character. Work can continue while the app stays open, and a completed drill stops at its target level. Boss fights pause on leaving and do not run in the background. Avoid simultaneous activity loops.
+- Arena entry requires the fee. Weapon and level recommendations explain expected difficulty. Any owned weapon can be equipped for an attempt, including the Blade of Grass. Recommended matchups must give a reasonable chance without extensive training.
+- Slym’s initial recommendation is Blade of Grass, Level 3. The opening no longer requires buying a chain of plants and sticks before Slym. The Dandelion through Hard Stick chain can start before Slym. Buy each one after training the previous weapon to Level 3. Winning fight five opens the Club and Wooden Sword in sequence.
+- Plan for 40 base arena weapons total, with Levels 1–3 on each weapon. A level is proficiency earned in the Training Yard, not a new item or sprite. A challenger may favor a weapon family. Avoid an exclusive weapon requirement or a one-for-one pairing of catalog entries and bosses.
+- The Blade of Grass can do the opening joke in both the field and the arena. Afterward, keep arena weapons and harvesting tools in separate equipment slots and shop categories. Reserve the pitchfork for harvesting.
+
+2. Player flow and screens
+
+[ ] Arena hub and navigation
+  Show Harvesting, Shop, Training Yard, Arena, and Fishing Pond within Are You Bored? Give a compact shared view of coins, equipped weapon and level, and the next opponent. Provide a clear route back to the tabletop Character page. Keep the game in Default colors across all its screens.
+
+[ ] Harvesting
+  Start with one carrot on the forest screen. The dwarf automatically swings, the target flashes, falls into a few pieces, fades, and pays coins. Spawn the next carrot. Reuse the arena swing and impact. Sell the change from one to two carrots with both targets visible and their rewards easy to see.
+  Show crop, tool, targets per cycle, coin payout, and current session earnings. Harvest Strength reduces swings per crop. Harvest Stamina reduces rest between bursts. Better grip and tools increase how many crops can appear or be hit. Add shovel and pitchfork later. Carrots → potatoes → cucumbers → tomatoes. Give each new crop a slow start and better income potential. Earlier crops retain their upgrades within the run and remain selectable.
+
+[x] Fishing Pond
+  Cast to a fixed spot and reel in during the 1.5-second window when the bobber dips and the line pulls taut. White bubbles approach the bright bobber across dark water. They can start at splashdown, and the bite starts within eight seconds of casting. The catch log shows rarity, the number caught, and how many fish earn one percentage point in Pond Luck. Harvesting or training already underway continues in the background. Pond Luck and its catch counts reset on defeat or retirement until the player pays 3,000 coins for Permanent Pond Luck. That one-time purchase is available after the first win over the Goblin Fighter at fight five, and protects existing and future catches. The five rarities take 100, 75, 50, 25, or 10 catches for one percentage point of discovery chance.
+
+[ ] Shop
+  Use Weapons, Harvesting, Temporary Boosts, and Permanent Bonuses sections. Show the coin balance, price, practical effect, and when each purchase applies. Show equipped and owned states. For weapons, display family, damage, and hit odds against the next boss compared with your current weapon.
+  Sell base weapons and harvesting tools. Separate training supplies from temporary bonuses for the next boss attempt. State when each item is consumed. Price permanent purchases well above temporary boosts and show when they activate.
+  Keep the shop predictable. Price carrot batch upgrades at about 3½ to 4½ minutes of the current batch's base earnings. Permanent harvest bonuses can shorten that time. One-attempt supplies stack by item type, then clear on the following attempt. Avoid rerolling stock to obtain progression-critical gear. A late purchase can be optional, and weaker gear never has to replace equipped gear automatically.
+
+[ ] Training Yard
+  Use a lighter arena backdrop with a dummy and practice targets. Select an owned weapon, start a drill, then let the dwarf practice automatically. Show its current level, progress toward the next, the effect of the next rank, and projected hit odds against the next boss. Make drills pauseable and save partial progress.
+  A new weapon starts Untrained. Blade of Grass training takes 100, 150, 200, 400, 600, and 800 swings for Levels 1 through 6. The Dandelion takes 125, 180, 240, 440, 640, and 840. One Training Wrap makes one practice swing worth 1.25 swings. Apply Slym’s 10% medal bonus separately and preserve fractional progress on reload. Train to Max unlocks after the first Slym win and persists across retirement. Normal practice stops at the next rank. Mastery can reach 100% standard accuracy against a suitable opponent.
+
+[ ] Arena preview and fight
+  Show opponent name, tier, fee, suggested weapon and level, weakness when relevant, your equipped weapon, estimated standard hit chance, and typical damage on a hit. Clarify when guarding or enemy behavior changes those numbers. Let the player confirm entry or return to practice or shop. No equip gate.
+  Keep the round counter, health bars, power meters, enemy attack cues, combat log, and Pause Fight / Resume Fight. Scroll to the battle scene when the next fight starts. Combat still handles attacks, guards, potions, and spirit abilities automatically. Reward decisions happen between fights.
+
+[ ] Results, boss rewards, and restart
+  Show coins, cards, newly unlocked options, and an explicit summary of which rewards apply now and which activate next run. Ordinary boss wins can build toward permanent rewards even on repeat runs. Superbosses give better rewards and retain their signature prize choices. Keep Going continues the run. Retire and Restart shows what will reset and what will carry over, then returns to run setup before stat allocation.
+  Preview the concrete head start before confirming. Examples include a better starting weapon, faster harvest earnings, or faster training for a named weapon tier. Start each run with one carrot target and earn the second as a harvesting upgrade during the run. Retiring banks one Legacy Mark per living-arena victory in the run, up to a lifetime cap of 25. Each mark cuts harvest and practice swing time by 2 percentage points and adds six starting coins. Every fifth mark adds a starting stat point. Show the next run’s total before confirming. Luck can turn up permanent finds in harvesting, practice, or arena rewards, with no rare find required to progress.
+
+[ ] Permanent rewards and Lucky Candy collection
+  The catalog has exactly 139 earned permanent rewards: 39 distinct, meaningful boss milestone bonuses and 100 unique Lucky Candies. The planned milestone bonuses are guaranteed on the first victory over each challenger from Slym through fight 39. The current build has unique permanent rewards for fights 1–5 and coin payouts for all 20 living-arena fights. Fight 40 retains its existing endgame unlock. A repeat boss win can still award spendable replay credit without awarding the same first-win bonus twice. Keep superboss prize choices and rematch gear alongside these milestones. Shop bonuses are outside the 139.
+  The 100 candies are original, edible Lucky Finds from harvesting, the Training Yard, and arena results. Finding a candy automatically banks its permanent effect for the next run, without an inventory-use step. Candies have their own drop pool and rarity, including Legendary. They are separate from the three arena cards, arena companion unlocks, and named boss milestones. Use original candy names and wrappers. Color variants can share art and have different effects, with the color also spelled out in the name or label.
+  Favor tiny but positive common bonuses and larger, harder-to-find rewards at the top. Examples: a Carrot Snap increases carrot harvest speed by 1%; a Chalk Chew cuts early weapon practice time by 1%; a Legendary Double-Scoop Toffee adds ten coins to each harvest cycle in future runs. Prototype rarity counts: 50 Common, 25 Uncommon, 15 Rare, 7 Epic, 3 Legendary. Each catalog entry specifies its name, rarity, permanent effect, eligible activities, and drop weight.
+  Give one candy roll per eligible reward checkpoint. Examples are a completed harvesting batch, a finished drill, or an arena victory. Calibrate checkpoint size and odds to activity duration so repeating the shortest action is not automatically best. Neither pausing nor reloading creates another roll.
+  Prototype odds: the chance to find any candy rises from 2% at Luck 0 to 6% at Luck 25 when all tiers are eligible, gaining 0.16 percentage points per Luck point. If a candy drops, the Common/Uncommon/Rare/Epic/Legendary tier weights shift from 60/25/10/4.5/0.5 at Luck 0 to 48/28/15/7.5/1.5 at Luck 25, interpolated linearly. A tier with no eligible undiscovered candy yields no drop, so collecting common candies cannot turn a Legendary candy into a common occurrence. A candy's chance per checkpoint is the base drop chance times its tier's probability times its relative weight within the eligible tier. A fully collected activity pool produces no more unique candy drops. Keep these as test values until the acquisition pace is measured.
+  Add a collection with source and rarity filters. Show each candy's effect, effective current percent chance per eligible checkpoint, how Luck changes the chance, where it was found, and whether it is active or banked for the next run. Derive the displayed odds from the same pool and weights used to roll. Label odds per activity when an item can appear in more than one pool. Queue new permanent rewards and Lucky Candy without interrupting harvesting or practice. Show the unread count above the activity content and reveal rewards one at a time in Permanent Rewards. Keep work running while the reveals are open. Give Legendary candy a distinct reveal.
+  Check how permanent effects stack before filling the catalog. Test collection, repeat rolls, and restart activation with a small sample first. Keep the full catalog as a content target and preserve a viable path to every boss through guaranteed progression.
+
+3. Rules and tuning
+
+[ ] Build accuracy into the existing hit check first. The current fight uses opposed d20 rolls and already distinguishes misses, glancing hits, clean hits, and strong hits. Use weapon accuracy and practice for the dwarf’s chance to connect. Use Speed for initiative and follow-up chances. Keep Guard’s current-round protection and next-attack benefit. Each follow-up still resolves its own hit.
+[ ] Use the same combat rules for the preview and the actual fight. The underlying roll can stay opposed or be retuned to a target-number or probability model if testing supports it. Display percentages either way. Move Speed away from base accuracy only when the new model can be balanced against the old one.
+[ ] Set accuracy and damage independently enough that better tools and practice both matter. Slym can have weak attacks while still being easy enough to hit. Test for strings of misses, fight length, and what an under-equipped attempt actually looks like.
+[ ] Preserve the existing Luck cap of 25 and conversion of excess Luck into spendable stat points. Design reasonable Lucky Find odds for each activity and avoid rewarding the same unique find twice.
+[ ] Separate current-run progress from permanent progress. Coins, purchased run equipment, weapon practice, crop upgrades, and unused temporary supplies reset on a normal retirement. Bank earned permanent purchases, unique finds, boss rewards, clear count, and replay unlocks. Apply the selected bonuses at the start of the new run. Treat a starting weapon or harvesting upgrade as an explicit permanent reward.
+[ ] Decide through playtesting how boss rewards are priced, how often repeat wins pay, when shop options unlock, and whether a fee is paid per attempt or once per boss per run. Show the retry policy before entry. Keep ordinary Boss 1 repeats worthwhile early and avoid making them the fastest route forever. Give the first retirement enough for an upgrade that matters immediately.
+[ ] Preserve existing saved characters, arena progress, clear counts, and replay settings when adding the new state. Verify persistence across reloads, pausing midway, purchases, retried actions, and the restart confirmation. Award purchases and boss rewards once per completed action.
+
+4. Existing features worth keeping
+
+- Quiet turn-based autoplay, readable arena cues, simple animations, and easy return to character tools.
+- The dwarf, original living roster, undead variants, and the two Enraged DM encounters with their visible spell telegraphs.
+- Existing stat perks and milestone protection, the next-perk help, the unlock popup, and undo for recently assigned stat points.
+- Existing three post-fight cards, rarity progression on clears, rare setbacks that respect perk floors, and useful gear upgrade handling. Add permanent drops alongside that loop with a clear next-run label.
+- Superboss prizes with gameplay effects. Preserve the Rusty Axe’s ongoing Tetanus, Battered Shield reflection, Shaman’s Charm, Commander’s Drill, Tiger Talisman, and Iron Claw Tunic. Reconcile Rusty Axe with the new catalog as one base weapon with a special unlock.
+- The rematch prize popup and the alternate item on the undead rematch. Keep the five Legendary spirits and Angel’s Blessing, the fight 40 Soul Ward and companion route, and separate starting-companions and damage-immunity toggles.
+- Save the optional five-fight challenge and rule variants for after the core economy works. The main run takes priority.
+
+5. Draft 40-weapon catalog
+
+Numbers count entries only. Shop order, families, and boss recommendations can change during balancing. Each line is one base weapon. Three levels are the baseline, with extended mastery tested on the Blade of Grass.
+
+01 Blade of Grass
+02 Dandelion
+03 Rose Thorn
+04 Twig
+05 Rotted Stick
+06 Hard Stick
+07 Rubber Chicken
+08 Foam Noodle
+09 Spatula
+10 Fork
+11 Spoon
+12 Kitchen Knife
+13 Unicorn Plushie
+14 Jump Rope
+15 Flip-Flop
+16 Boomerang
+17 Wet Noodle
+18 Rubber Band Gun
+19 Wooden Sword
+20 Club
+21 Rusty Axe
+22 Mace
+23 Morning Star
+24 Short Sword
+25 Long Sword
+26 Javelin
+27 War Hammer
+28 Sling
+29 Quarterstaff
+30 Hand Axe
+31 Flail
+32 Rapier
+33 Saber
+34 Glaive
+35 Halberd
+36 Trident
+37 Greatsword
+38 Maul
+39 Enchanted Broom
+40 Frying Pan
+
+6. Build sequence and acceptance checklist
+
+[x] First playable slice: one carrot screen with a visible two-target upgrade, shop basics, Blade of Grass Levels 1–3, and Slym's entry preview. Test an early paid attempt and a trained attempt.
+[x] First reset: win Slym and bank its first-win bonus. Test a sample Lucky Find as a separate reward. Choose to continue or retire, confirm the reset, and see the selected rewards take effect in the opening minutes of the next run. Verify existing replay unlocks are preserved.
+[x] Second boss and first superboss: a previously trained weapon stays valid, a new weapon has a legible benefit, and the superboss offers a permanent Training Pennant plus its existing gear choice.
+[ ] Expand crops and shop only after the price, training, and retirement decisions are understandable from the player screens. Avoid requiring a new action animation for every weapon or crop.
+[ ] Expand the catalog and boss tuning after the first slice. Test the first two fight-20 clears and the third run’s transition into fight 21 on a test save. Measure unpaused time and tune the head starts around where players actually spend time.
+[ ] Build out the 39 boss milestone bonuses and 100 Lucky Candies after the sample rewards are tested. Audit for duplicate effects, cumulative power, meaningful places to find them, and readable collection entries. Verify listed odds match the roll at Luck 0, intermediate levels, and Luck 25, including partially collected pools.
+[ ] Verify no background turn advances while paused away, rewards and purchase charges are applied once, attempt odds are honest, and returning to the tabletop tools is always quick.
+
+7. Next playable slice — from Slym to the Goblin Fighter
+
+Slym handoff
+- The fight-one result shows the earned coins, the three familiar arena cards, and Slym’s Practice Medal. The medal unlocks Train to Max immediately and also banks a permanent 10% bonus to practice progress for future runs.
+- Keep Fighting opens a fight-two preview. The Shop makes the Dandelion easy to find. Retire & Restart stays available as a separate decision. Show both what the player earned in this run and what activates after restarting.
+
+Fight two — Sweet Pink Dire Rat
+- Put the current weapon and the recommended Dandelion side by side. Show level, standard hit chance, typical damage on a hit, entry fee, and the fee status for this run. An owned weapon can be equipped from this preview. An unowned weapon links to the Shop, and either weapon can be practiced in the Training Yard.
+- Use a mastered Blade of Grass at roughly 50% and a fresh Dandelion at roughly the same odds as the first comparison to test. Training the Dandelion should create a visible lead. Give the fresh Dandelion some immediate value, such as slightly better damage, even if its early hit chance is comparable. Show the actual numbers from the combat model.
+- Current pacing test: Slym entry is 24 coins and pays six on victory. Rat entry is 32 coins, the Dandelion costs 90, and the Two-Carrot Grip costs 930 after mastering one carrot per swing. The player can keep their grass or spend longer harvesting to buy and train a Dandelion. Review actual run times and whether buying the grip makes the choice more interesting.
+- A paid entry unlocks retries for that boss for the rest of the run. Recover from defeat costs half the current coins and keeps equipment, practice, and earned permanent rewards. Also offer a full restart. After recovering, offer Retry, Train, Harvest, and Shop.
+- Draft first-win bonus: Rat’s Harvest Ribbon, banked for a future run. Slightly shorten the early carrot cycle while keeping one carrot per cycle until the Two-Carrot Grip is bought. Treat the magnitude as a playtest decision.
+
+Fights three through five
+- Keep Angry Stick and the Goblin with a Broken Leg as fights three and four. Use their encounter previews to test whether different guards and heavy attacks create a reason to change weapons or train more. The Rose Thorn is available before the first boss once the Dandelion is trained to Level 3. Players can take earlier weapons into later arenas.
+- Fight five is the Goblin Fighter superboss. Preserve the charge cue, three boss potions, and choice of Rusty Axe or Battered Shield. Show the chosen gear separately from the guaranteed first-win permanent milestone. Test a stronger permanent training benefit here so the next run and the next tier of weapons both have a clear payoff.
+- The first five fights now share the preview and fee handling. The Goblin Fighter’s win opens Potatoes in the same run. One potato takes seven swings and pays four coins before bonuses. The Potato Fork handles a second potato and is separate from the Two-Carrot Grip. Starting another run returns the player to the Carrot Patch.
+
+Acceptance checks
+[x] After Slym, the player can keep the Grass, buy the Dandelion, or retire. Returning from the Shop or Training Yard brings the player back to the correct next opponent without losing progress.
+[x] Both Grass and Dandelion routes can reasonably beat the Rat. Each training rank updates the same odds the fight uses. Gear, fees, and automatic behavior remain correct when retrying or reloading.
+[x] A first win awards one permanent milestone. A repeat win can pay its ordinary rewards without duplicating that milestone. The first superboss’s gear choice and permanent milestone are clearly distinguishable.
+[x] Verify both paths preserve the one-carrot opening, the optional Two-Carrot Grip, and the restart setup screen.
+
+Implementation prompt
+Use this blueprint to implement one playable slice at a time. Inspect the existing arena and reuse its auto-turn scheduler, combat resolution, pixel animation, reward panels, and save migration where appropriate. Build on the verified harvest → shop → train → Slym → retire loop. Next, build the fight-two preview, two viable weapon choices, and same-run retries, then extend the proven flow to the first superboss before filling the full catalog. Surface unresolved balance choices in playtest notes, then tune using observed time and outcomes.

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0b1c">
+  <title>Are You Bored Dice Roller</title>
+  <link rel="stylesheet" href="./styles.css?v=2026-launch-3">
+  <link rel="stylesheet" href="./themes.css?v=2026-launch-3">
+  <script src="./themes.js?v=2026-launch-3" defer></script>
+  <script src="./app.js?v=2026-launch-3" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#arena"><span class="brand-mark" aria-hidden="true">✦</span> Are You Bored Dice Roller</a>
+      <div id="menu-shell" class="menu-shell">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Main menu" aria-expanded="false" aria-controls="main-navigation"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+        <nav id="main-navigation" class="main-navigation" aria-label="Main" hidden>
+          <a href="#roller">Dice Roller</a>
+          <details id="character-menu">
+            <summary>Character</summary>
+            <div class="character-submenu">
+              <ul id="menu-characters" aria-label="Saved characters"></ul>
+              <button id="menu-new-character" class="menu-new-character" type="button">New character</button>
+            </div>
+          </details>
+          <a href="#specialty">Specialty Rolls</a>
+          <a href="#themes">Themes</a>
+          <a href="#arena">Are You Bored?</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p id="storage-error" class="notice" role="alert" hidden>Browser storage is unavailable. Your changes will last for this session.</p>
+    <section id="roller" aria-labelledby="roller-heading">
+      <div class="page-heading">
+        <h1 id="roller-heading" tabindex="-1">Dice Roller</h1>
+        <p>Add dice to your pool, then roll them all together.</p>
+        <div class="roller-shortcuts">
+          <a class="secondary saved-roll-shortcut" href="#character/actions/new">Build a saved roll</a>
+          <a class="secondary saved-roll-shortcut" href="#themes">Themes (10)</a>
+          <a class="primary saved-roll-shortcut" href="#arena">Are You Bored? (Idle RPG)</a>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="panel roller-controls">
+          <h2>Choose dice</h2>
+          <div id="dice-picker" class="dice-picker"></div>
+          <div class="section-heading"><h2>Dice pool</h2><button class="quiet" id="clear-pool" type="button" disabled>Clear</button></div>
+          <div id="pool" aria-label="Dice in your pool"><p class="muted">Choose a die above to get started.</p></div>
+          <button id="roll-pool" class="primary full" type="button" disabled>Roll dice</button>
+          <p id="pool-update" class="sr-only" role="status"></p>
+        </div>
+        <section class="panel result" id="quick-result" aria-labelledby="quick-heading">
+          <h2 id="quick-heading">Roll result</h2>
+          <div class="result-content" aria-live="polite"><p class="empty-result">Your roll will appear here.</p></div>
+        </section>
+      </div>
+    </section>
+    <section id="specialty" aria-labelledby="specialty-heading" hidden>
+      <div class="page-heading">
+        <h1 id="specialty-heading" tabindex="-1">Specialty Rolls</h1>
+        <p>Choose a mode, then tap a die to roll it twice.</p>
+      </div>
+      <div class="columns">
+        <section class="panel specialty-panel" aria-labelledby="specialty-dice-heading">
+          <div class="roll-modes" role="group" aria-label="Roll mode">
+            <button id="advantage-mode" type="button" aria-pressed="true">Roll with advantage</button>
+            <button id="disadvantage-mode" type="button" aria-pressed="false">Roll with disadvantage</button>
+          </div>
+          <h2 id="specialty-dice-heading">Choose a die</h2>
+          <div id="specialty-picker" class="dice-picker"></div>
+        </section>
+        <section class="panel result" aria-labelledby="specialty-result-heading">
+          <h2 id="specialty-result-heading">Roll result</h2>
+          <div id="specialty-result" aria-live="polite"><p class="empty-result">Both dice will appear here.</p></div>
+        </section>
+      </div>
+    </section>
+    <section id="character" aria-labelledby="character-heading" hidden>
+      <div class="page-heading">
+        <div class="character-heading-row">
+          <h1 id="character-heading" tabindex="-1">Character</h1>
+          <nav class="character-nav" aria-label="Character sections">
+            <a href="#character/basics">Basics</a>
+            <a href="#character/actions">Actions &amp; Rolls</a>
+            <a href="#character/notes">Notes</a>
+          </nav>
+        </div>
+        <p>Keep each character’s rolls, notes, and stats together.</p>
+      </div>
+      <section class="panel roster" aria-label="Character roster">
+        <div class="roster-bar">
+          <ul id="character-list" class="character-list" aria-label="Saved characters"></ul>
+          <div class="roster-actions">
+            <button id="undo-character" class="quiet undo-control" type="button" hidden>Undo</button>
+            <button id="new-character" class="secondary" type="button" aria-expanded="false" aria-controls="new-character-form">New character</button>
+            <button id="delete-character" type="button" class="quiet delete-control">Delete character</button>
+          </div>
+        </div>
+        <p id="character-update" class="sr-only" role="status"></p>
+        <form id="new-character-form" class="new-character-form" hidden>
+          <label>New character name<input id="new-character-name" maxlength="80" required placeholder="e.g. Thora Ironhand"></label>
+          <div class="actions"><button class="primary" type="submit">Add character</button><button id="cancel-character" class="quiet" type="button">Cancel</button></div>
+        </form>
+      </section>
+      <section id="character-basics" aria-label="Character basics">
+        <div class="basics-grid">
+          <section class="panel" aria-labelledby="basics-heading">
+            <h2 id="basics-heading" tabindex="-1">Character details</h2>
+            <div class="basics-fields">
+              <label class="wide-field">Character name<input id="character-name" maxlength="80" placeholder="e.g. Thora Ironhand"></label>
+              <label>Class<input id="character-details" maxlength="160" placeholder="e.g. Fighter"></label>
+              <label>Race or species<input id="character-species" maxlength="80" placeholder="e.g. Dwarf"></label>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="combat-basics-heading">
+            <h2 id="combat-basics-heading">Combat stats</h2>
+            <div class="basics-fields">
+              <label>Armor Class<input id="character-armor-class" type="number" step="1" min="0" max="999" placeholder="e.g. 16"></label>
+              <label>Initiative modifier<input id="character-initiative" type="number" step="1" min="-999" max="999" placeholder="e.g. 2" aria-describedby="initiative-help"></label>
+            </div>
+            <p class="muted editor-help" id="initiative-help">Adds a d20 Initiative roll to Actions. Enter 0 for a straight d20.</p>
+          </section>
+          <section class="panel wide-field" aria-labelledby="ability-heading">
+            <h2 id="ability-heading">Ability scores</h2>
+            <div id="ability-scores" class="ability-scores"></div>
+          </section>
+          <section class="panel wide-field" aria-labelledby="skills-heading">
+            <div class="section-heading"><h2 id="skills-heading">Skills</h2><button id="add-skill" type="button" class="secondary">Add skill</button></div>
+            <div id="skills-list"></div>
+          </section>
+          <section class="panel wide-field" aria-labelledby="attachments-heading">
+            <h2 id="attachments-heading">Character files &amp; import</h2>
+            <p class="muted editor-help">Attach a text file, Word doc (.doc/.docx), PDF, or image to this character. Text, doc, and text-layer PDFs can also auto-fill details, saved rolls, and notes.</p>
+            <div class="file-upload-controls">
+              <label class="file-upload-label">
+                <span>Upload character file</span>
+                <input id="character-file-input" type="file" accept=".txt,.md,.json,.doc,.docx,.rtf,.pdf,image/*">
+              </label>
+            </div>
+            <p id="import-status" class="muted" role="status"></p>
+            <div id="character-files-list" class="character-files-list"></div>
+          </section>
+        </div>
+      </section>
+      <div id="character-actions" class="columns" hidden>
+        <section class="panel" aria-labelledby="saved-heading">
+          <div class="section-heading"><h2 id="saved-heading" tabindex="-1">Saved rolls</h2><button id="new-preset" class="secondary" type="button">New saved roll</button></div>
+          <div id="presets"></div>
+          <form id="preset-form" hidden>
+            <h3 id="editor-heading">New saved roll</h3>
+            <label>Roll name<input id="preset-name" maxlength="80" required placeholder="e.g. Perception or Battleaxe"></label>
+            <label>Roll type
+              <select id="preset-type">
+                <option value="neutral">Neutral / check</option>
+                <option value="attack">Attack / damage</option>
+                <option value="save">Saving throw</option>
+              </select>
+            </label>
+            <div id="preset-attack-fields" hidden>
+              <label for="preset-attack-bonus">Attack bonus <span class="muted">(optional)</span></label>
+              <input id="preset-attack-bonus" type="number" min="-999" max="999" step="1" aria-describedby="attack-bonus-help" disabled>
+              <p id="attack-bonus-help" class="muted editor-help">Enter your total to-hit modifier to add a d20 Attack button. Enter 0 for a straight d20.</p>
+            </div>
+            <p class="muted editor-help">Label and modifier can be blank. A roll component defaults to one d20 with no modifier. Use 0 dice for a fixed value, such as a spell save DC.</p>
+            <div id="preset-parts"></div>
+            <button id="add-part" type="button" class="secondary">Add component</button>
+            <label for="preset-description">Description <span class="muted">(optional)</span></label>
+            <textarea id="preset-description" maxlength="20000" rows="5" placeholder="Paste spell wording or describe your weapon."></textarea>
+            <p id="editor-error" class="notice" role="alert" hidden></p>
+            <div class="actions"><button class="primary" type="submit">Save roll</button><button id="cancel-preset" type="button" class="quiet">Cancel</button></div>
+          </form>
+          <p id="saved-update" class="sr-only" role="status"></p>
+        </section>
+        <section class="panel result" id="character-result" aria-labelledby="character-result-heading">
+          <h2 id="character-result-heading">Roll result</h2>
+          <div class="result-content" aria-live="polite"><p class="empty-result">Choose a saved roll to see its result.</p></div>
+        </section>
+      </div>
+      <section id="notes" aria-label="Character notes" hidden>
+       <div class="notes-layout">
+        <section class="panel" aria-labelledby="categories-heading">
+          <h2 id="categories-heading" tabindex="-1">Note categories</h2>
+          <ul id="note-categories" class="note-categories"></ul>
+          <button id="new-category" class="secondary full" type="button" aria-expanded="false" aria-controls="category-form">New category</button>
+          <form id="category-form" hidden>
+            <label for="category-name">Category name</label>
+            <input id="category-name" maxlength="60" required placeholder="e.g. Quest log">
+            <div class="actions"><button class="primary" type="submit">Add category</button><button id="cancel-category" class="quiet" type="button">Cancel</button></div>
+          </form>
+        </section>
+        <form id="note-form" class="panel notes-panel">
+          <h2 id="active-category-heading"></h2>
+          <label class="sr-only" for="character-notes">Notes for this category</label>
+          <textarea id="character-notes" maxlength="50000" rows="13" placeholder="Write a note…"></textarea>
+          <div class="actions"><button class="primary" type="submit">Save note</button><p class="muted" id="notes-status" role="status"></p></div>
+        </form>
+       </div>
+      </section>
+    </section>
+    <section id="themes" aria-labelledby="themes-heading" hidden>
+      <div class="page-heading">
+        <h1 id="themes-heading" tabindex="-1">Themes</h1>
+        <p>Choose a look for the app and your dice.</p>
+      </div>
+      <fieldset class="theme-options">
+        <legend class="sr-only">App theme</legend>
+        <div class="theme-grid" id="theme-grid"></div>
+      </fieldset>
+    </section>
+    <section id="arena" class="arena-page" aria-labelledby="arena-heading" hidden>
+      <div class="page-heading"><h1 id="arena-heading" tabindex="-1">Are You Bored?</h1></div>
+      <div id="arena-game"><p class="muted" role="status">Opening the arena…</p></div>
+    </section>
+  </main>
+  <footer>Characters, saved actions, notes, themes, and arena progress are stored in this browser.</footer>
+</body>
+</html>

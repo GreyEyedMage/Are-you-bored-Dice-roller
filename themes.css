@@ -1,0 +1,336 @@
+[data-theme="default"] {
+  --theme-page: #0e0b1c;
+  --theme-ink: #f5efff;
+  --theme-header: #151025;
+  --theme-tile: #211833;
+  --theme-deep: #191422;
+  --theme-wash: #372653;
+  --theme-halo: #1e5057;
+  --theme-gem-a: #a78ae6;
+  --theme-gem-b: #63cabe;
+  --theme-gem-c: #e3ad67;
+  --theme-accent-ink: #291c12;
+  --surface: #19132d;
+  --border: #483760;
+  --muted: #c6b9da;
+  --gold: #efcf99;
+  --violet: #d5baff;
+}
+
+[data-theme="enchanted"] {
+  --theme-page: #f7f2ff;
+  --theme-ink: #2c2040;
+  --theme-header: #fffaff;
+  --theme-tile: #f3eaff;
+  --theme-deep: #fcf8ff;
+  --theme-wash: #e6d6ff;
+  --theme-halo: #b8eee6;
+  --theme-gem-a: #a484d9;
+  --theme-gem-b: #57bcb7;
+  --theme-gem-c: #cb91be;
+  --theme-accent-ink: #fff;
+  --theme-radius: 1.45rem;
+  --theme-heading: "Trebuchet MS", system-ui, sans-serif;
+  --surface: #fffcff;
+  --border: #a994bd;
+  --muted: #594b69;
+  --gold: #59408c;
+  --violet: #176865;
+}
+
+[data-theme="blood"] {
+  --theme-page: #130b0e;
+  --theme-ink: #fff1ee;
+  --theme-header: #1d0e14;
+  --theme-tile: #2c141b;
+  --theme-deep: #1c1015;
+  --theme-wash: #511629;
+  --theme-halo: #39222b;
+  --theme-gem-a: #e16879;
+  --theme-gem-b: #b73352;
+  --theme-gem-c: #c1aab0;
+  --theme-accent-ink: #2d0d17;
+  --theme-heading: "Arial Narrow", Arial, sans-serif;
+  --surface: #241219;
+  --border: #76414e;
+  --muted: #dfbfc2;
+  --gold: #ff919d;
+  --violet: #ffd1cd;
+}
+
+[data-theme="wizard"] {
+  --theme-page: #10132d;
+  --theme-ink: #f7f0ff;
+  --theme-header: #161935;
+  --theme-tile: #242449;
+  --theme-deep: #171a39;
+  --theme-wash: #393367;
+  --theme-halo: #313d6d;
+  --theme-gem-a: #9479e7;
+  --theme-gem-b: #718fdc;
+  --theme-gem-c: #efbb62;
+  --theme-accent-ink: #281c29;
+  --surface: #1d1d41;
+  --border: #615791;
+  --muted: #cbc5e6;
+  --gold: #ffe09a;
+  --violet: #d5baff;
+}
+
+[data-theme="artificer"] {
+  --theme-page: #191b1e;
+  --theme-ink: #faf0d8;
+  --theme-header: #232326;
+  --theme-tile: #34332d;
+  --theme-deep: #24231f;
+  --theme-wash: #514735;
+  --theme-halo: #41474a;
+  --theme-gem-a: #d7ad58;
+  --theme-gem-b: #a6afb2;
+  --theme-gem-c: #b38252;
+  --theme-accent-ink: #2b2314;
+  --theme-heading: "Trebuchet MS", system-ui, sans-serif;
+  --surface: #2b2923;
+  --border: #86764e;
+  --muted: #d5c8ad;
+  --gold: #f3ce75;
+  --violet: #d4dcd7;
+}
+
+[data-theme="druid"] {
+  --theme-page: #f3f3d3;
+  --theme-ink: #243b25;
+  --theme-header: #fbf8df;
+  --theme-tile: #eaf1cf;
+  --theme-deep: #fbf9e5;
+  --theme-wash: #d3e6a9;
+  --theme-halo: #c5e8d5;
+  --theme-gem-a: #86aa47;
+  --theme-gem-b: #65a395;
+  --theme-gem-c: #d5aa59;
+  --theme-accent-ink: #fff8eb;
+  --theme-radius: 1.15rem;
+  --surface: #fcfae9;
+  --border: #8a9c69;
+  --muted: #456044;
+  --gold: #3e632c;
+  --violet: #29685a;
+}
+
+[data-theme="fighter"] {
+  --theme-page: #171a20;
+  --theme-ink: #f4f1ed;
+  --theme-header: #1e2229;
+  --theme-tile: #282d36;
+  --theme-deep: #1e2128;
+  --theme-wash: #3f4653;
+  --theme-halo: #492d2b;
+  --theme-gem-a: #97a6b8;
+  --theme-gem-b: #d28457;
+  --theme-gem-c: #c25959;
+  --theme-accent-ink: #29201c;
+  --theme-heading: "Trebuchet MS", system-ui, sans-serif;
+  --surface: #22262e;
+  --border: #626b79;
+  --muted: #c5c9d2;
+  --gold: #ffad78;
+  --violet: #ffc0ad;
+}
+
+[data-theme="warlock"] {
+  --theme-page: #0c1627;
+  --theme-ink: #ecfbf1;
+  --theme-header: #101d2f;
+  --theme-tile: #162c3c;
+  --theme-deep: #10232f;
+  --theme-wash: #254654;
+  --theme-halo: #1a553f;
+  --theme-gem-a: #72bb95;
+  --theme-gem-b: #5c93b6;
+  --theme-gem-c: #9cac96;
+  --theme-accent-ink: #17281f;
+  --surface: #152636;
+  --border: #456a75;
+  --muted: #bdd9d5;
+  --gold: #b4efa5;
+  --violet: #9ce1ce;
+}
+
+[data-theme="bard"] {
+  --theme-page: #2d1418;
+  --theme-ink: #fff2e5;
+  --theme-header: #3a1b20;
+  --theme-tile: #542829;
+  --theme-deep: #361b20;
+  --theme-wash: #86422d;
+  --theme-halo: #6d2939;
+  --theme-gem-a: #f08b47;
+  --theme-gem-b: #d57a60;
+  --theme-gem-c: #bc536c;
+  --theme-accent-ink: #372016;
+  --theme-heading: Cambria, Georgia, serif;
+  --surface: #442427;
+  --border: #a15d50;
+  --muted: #efd2c1;
+  --gold: #ffbe83;
+  --violet: #f9a7a6;
+}
+
+[data-theme="autumn-rose"] {
+  --theme-page: #15221a;
+  --theme-ink: #eadbc6;
+  --theme-header: #1c2c22;
+  --theme-tile: #283c30;
+  --theme-deep: #18261e;
+  --theme-wash: #673744;
+  --theme-halo: #38523f;
+  --theme-gem-a: #b35e6e;
+  --theme-gem-b: #517d5e;
+  --theme-gem-c: #c6a682;
+  --theme-accent-ink: #221318;
+  --theme-heading: Georgia, "Palatino Linotype", serif;
+  --theme-radius: 1.05rem;
+  --surface: #203127;
+  --border: #875563;
+  --muted: #cbb79f;
+  --gold: #e19ea8;
+  --violet: #d8c0a0;
+}
+
+:root:is([data-theme="enchanted"], [data-theme="druid"]) { color-scheme: light; }
+
+:root[data-theme]:not([data-theme="default"]) {
+  color: var(--theme-ink);
+  background: var(--theme-page);
+}
+:root[data-theme]:not([data-theme="default"]) body {
+  background: radial-gradient(ellipse at 15% 1%, var(--theme-wash), transparent 34rem),
+    radial-gradient(ellipse at 100% 17%, var(--theme-halo), transparent 34rem), var(--theme-page);
+}
+[data-theme] :is(.brand, h1, h2, .total strong) { font-family: var(--theme-heading, Georgia, serif); }
+:root[data-theme]:not([data-theme="default"]) .masthead { background: var(--theme-header); }
+:root[data-theme]:not([data-theme="default"]) .panel { border-radius: var(--theme-radius, .9rem); }
+:root[data-theme]:not([data-theme="default"]) .brand-mark { border-color: var(--border); background: var(--theme-tile); }
+:root[data-theme]:not([data-theme="default"]) :is(button, .roll-modes button, .character-nav a, .file-upload-label) {
+  color: var(--theme-ink); background: var(--theme-tile); border-color: var(--border);
+}
+:root[data-theme]:not([data-theme="default"]) .character-file-card {
+  background: var(--theme-deep); border-color: var(--border);
+}
+:root[data-theme]:not([data-theme="default"]) :is(.quiet, .character-submenu button) { background: transparent; border-color: transparent; }
+:root[data-theme]:not([data-theme="default"]) .quiet { color: var(--muted); }
+:root[data-theme]:not([data-theme="default"]) :is(.primary, .roll-modes button[aria-pressed="true"], .character-nav a[aria-current]) {
+  background: var(--gold); border-color: var(--gold); color: var(--theme-accent-ink);
+}
+:root[data-theme]:not([data-theme="default"]) .primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--gold), var(--theme-ink) 14%); border-color: var(--violet);
+}
+:root[data-theme]:not([data-theme="default"]) :is(.main-navigation, input, select, textarea, .total, .compared-die, .action-description p) {
+  background: var(--theme-deep); border-color: var(--border);
+}
+:root[data-theme]:not([data-theme="default"]) .main-navigation :is(a, summary) { color: var(--theme-ink); }
+:root[data-theme]:not([data-theme="default"]) :is(.main-navigation a:hover, .main-navigation a[aria-current], .main-navigation summary:hover,
+    .main-navigation details[data-current] > summary, .character-submenu button:hover, .character-submenu button[aria-current],
+    .character-button[aria-current], .category-button[aria-current], .character-nav a:not([aria-current]):hover, .kept-die) {
+  color: var(--gold); background: var(--theme-wash);
+}
+:root[data-theme]:not([data-theme="default"]) :is(.main-navigation a[aria-current], .character-button[aria-current],
+    .category-button[aria-current], .kept-die) { border-color: var(--gold); }
+:root[data-theme]:not([data-theme="default"]) .result {
+  background: linear-gradient(150deg, var(--theme-tile), var(--surface) 75%);
+}
+:root[data-theme]:not([data-theme="default"]) .dice-picker button {
+  background: radial-gradient(ellipse at 50% 0%, var(--theme-wash), var(--theme-tile) 78%);
+}
+:root[data-theme]:not([data-theme="default"]) .dice-picker button:hover {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--theme-wash), var(--violet) 16%), var(--theme-tile) 80%);
+}
+:root:is([data-theme="enchanted"], [data-theme="druid"]) :is(.arena-stat-help, .arena-clear-bonuses, .arena-loot-card, .arena-intent:not(.arena-danger)) {
+  color: var(--theme-ink); background: var(--theme-tile);
+}
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-intent.arena-danger strong { color: #ffbfd0; }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-boss-label { color: var(--gold); background: var(--theme-tile); }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-unlock-dialog {
+  --gold: #efcf99; --violet: #d5baff; color: #fff3d6;
+}
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-unlock-dialog .arena-loot-card {
+  color: #fff3d6; background: #201832;
+}
+:root:is([data-theme="enchanted"], [data-theme="druid"]) :is(.arena-loot-rare, .arena-loot-specialty) small { color: var(--gold); }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-loot-uncommon small { color: #376448; }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-loot-epic small { color: #694498; }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-loot-legendary small { color: #854321; }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-legendary-dialog .arena-loot-legendary small { color: #ffc589; }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) :is(.notice, .arena-meter-nullify) { color: #852942; }
+:root:is([data-theme="enchanted"], [data-theme="druid"]) .arena-meter-sleep { color: #60418b; }
+
+:is(:root[data-theme]:not([data-theme="default"]) main > section:not(#themes), .theme-choice:not([data-theme="default"])) .die-icon {
+  --die-light: color-mix(in srgb, var(--gem), white 36%);
+  --die-mid: var(--gem);
+  --die-dark: color-mix(in srgb, var(--gem), #0e1320 34%);
+  --die-deep: color-mix(in srgb, var(--gem), #080b14 58%);
+  --die-glow: color-mix(in srgb, var(--gem), transparent 56%);
+}
+.die-icon { --gem: var(--theme-gem-a); }
+.die-icon:is(.die-6, .die-10, .die-100) { --gem: var(--theme-gem-b); }
+.die-icon:is(.die-8, .die-12) { --gem: var(--theme-gem-c); }
+.die-number { text-shadow: 0 1px 2px #0e071c, 0 0 5px #0e071c; }
+
+body { isolation: isolate; }
+.theme-wallpaper {
+  position: fixed; z-index: -1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none;
+}
+#roller .page-heading { position: relative; isolation: isolate; }
+#roller .page-heading > :not(.roller-sticker) { position: relative; z-index: 1; }
+.roller-sticker {
+  position: absolute; z-index: 0; right: 0; bottom: .25rem; display: block;
+  width: clamp(11rem, 25vw, 21rem); height: auto;
+  filter: drop-shadow(0 .3rem .35rem #15102030); pointer-events: none;
+}
+main > section:not(.arena-page) .panel:not(.result) {
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+}
+.theme-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+.theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.theme-choice {
+  display: block; position: relative; overflow: hidden; min-width: 0; color: var(--theme-ink);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 1.05rem;
+  cursor: pointer; box-shadow: 0 .35rem 1rem #08081233;
+}
+.theme-choice:hover { border-color: var(--violet); }
+.theme-choice:has(:checked) { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold), 0 .35rem 1rem #08081233; }
+.theme-choice:has(:focus-visible) { outline: 2px solid var(--violet); outline-offset: 4px; }
+.theme-choice input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; }
+.theme-choice-preview {
+  position: relative; display: grid; place-items: center; min-height: 7.55rem;
+  background: radial-gradient(ellipse at 48% 50%, var(--theme-wash), transparent 78%),
+    linear-gradient(130deg, var(--theme-tile), var(--theme-halo));
+  border-bottom: 1px solid var(--border);
+}
+.theme-choice-art { display: block; width: min(84%, 14rem); height: auto; }
+.theme-choice-preview .die-icon { position: absolute; right: .5rem; bottom: .25rem; width: clamp(2.6rem, 5vw, 3.1rem); }
+.theme-choice-preview .die-number { font-size: .9rem; }
+.theme-choice-caption { display: grid; gap: .16rem; padding: .75rem .85rem .9rem; }
+.theme-choice-caption strong { padding-right: 1.4rem; }
+.theme-choice-caption small { color: var(--muted); font-size: .83rem; font-weight: 500; line-height: 1.35; }
+.theme-choice-indicator {
+  position: absolute; right: .8rem; top: .7rem; z-index: 1; width: 1.25rem;
+  height: 1.25rem; display: grid; place-items: center; border: 1px solid var(--border);
+  border-radius: 50%; background: var(--theme-deep); color: var(--gold);
+}
+.theme-choice:has(:checked) .theme-choice-indicator { color: var(--theme-accent-ink); background: var(--gold); border-color: var(--gold); }
+.theme-choice:has(:checked) .theme-choice-indicator::after { content: '✓'; font-size: .8rem; font-weight: 750; }
+@media (max-width: 47rem) {
+  .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roller-sticker { top: 1rem; bottom: auto; right: -.25rem; width: clamp(7.5rem, 28vw, 12.5rem); }
+}
+@media (max-width: 28rem) {
+  .theme-grid { gap: .6rem; }
+  #roller .page-heading { padding-inline-end: 4.5rem; }
+  .theme-choice-preview { min-height: 5.1rem; }
+  .theme-choice-caption { padding: .6rem .65rem .75rem; }
+  .theme-choice-caption strong { padding-right: 0; font-size: .93rem; }
+  .theme-choice-caption small { font-size: .75rem; }
+  .theme-choice-indicator { top: .34rem; right: .34rem; width: 1rem; height: 1rem; }
+  .theme-choice-preview .die-icon { width: 2.2rem; right: .25rem; }
+}
