@@ -1,7 +1,7 @@
 'use strict';
 
 // Keep aligned with ?v= cache-busting tags in index.html and app.js.
-const arenaAssetVersion = '2026-launch-3';
+const arenaAssetVersion = '2026-pwa-2';
 
 const arenaStats = [
   { key: 'power', name: 'Power', detail: 'Stronger strikes. Stagger can trigger every three rounds, or every five against undead bosses.', perks: ['Strong Strikes have a 40% chance to halve the next enemy Quick Strike.', 'The stagger chance rises to 70%.', 'Strong Strikes always stagger when stagger is ready.', 'Stagger cancels the next enemy Quick Strike.'] },
@@ -614,7 +614,7 @@ function reelPondLine(journey, line, now, random = Math.random) {
   const fish = pondFish.find((_, index) => {
     cumulativeWeight += Math.round(rod.odds[index] * 100);
     return roll < cumulativeWeight;
-  });
+  }) ?? pondFish.at(-1);
   const caught = journey.fishCaught ??= {};
   caught[fish.id] = (caught[fish.id] ?? 0) + 1;
   if (fish.id === 'wishfin') awardEmeralds(journey, 'wishfin');
@@ -778,8 +778,11 @@ function journeyCandyPool(run, source) {
   const luck = Math.max(0, Math.min(maxLuck, effectiveStats(run).luck));
   const chance = source === 'harvest' ? .006 + luck * .0005 : .06 + luck * .002;
   const weights = {
-    Common: 60 - luck * .48, Uncommon: 25 + luck * .12, Rare: 10 + luck * .20,
-    Epic: 4.5 + luck * .12, Legendary: .5 + luck * .04,
+    Common: Math.max(0, 60 - luck * .48),
+    Uncommon: Math.max(0, 25 + luck * .12),
+    Rare: Math.max(0, 10 + luck * .20),
+    Epic: Math.max(0, 4.5 + luck * .12),
+    Legendary: Math.max(0, .5 + luck * .04),
   };
   const candidates = Object.entries(journeyRewards).filter(([id, reward]) =>
     (reward.source === source || reward.source === 'any') && rewardCount(run.journey, id) < candyLimit(reward));
@@ -1481,7 +1484,7 @@ function restoreArenaRun(stored, random = Math.random) {
     const pending = Array.isArray(offers) ? [...new Set(offers)] : [];
     if (pending.length === 3 && pending.every((id) => Object.hasOwn(legacyCardNames, id))) {
       run.legacyCards = pending.map((id) => {
-        const effects = legacyGearStats[id];
+        const effects = legacyGearStats[id] ?? {};
         const specialty = id === 'mithril' || id === 'silk';
         addCardStats(run, effects);
         if (id === 'mithril') run.appearance.weapon = id;

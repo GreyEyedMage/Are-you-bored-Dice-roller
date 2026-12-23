@@ -180,7 +180,40 @@ function parseCharacterImport(rawText) {
   return result;
 }
 
-if (typeof module !== 'undefined') module.exports = { rollTwice, rollComponents, loadCharacters, savedRollPart, savedRollType, parseCharacterImport };
+const backupKeys = ['adventurers-dice-v1', 'adventurers-dice-arena-v1', 'adventurers-dice-theme'];
+
+function parseBackupPayload(rawText) {
+  let parsed;
+  try {
+    parsed = JSON.parse(String(rawText ?? ''));
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+  const source = parsed.storage && typeof parsed.storage === 'object' && !Array.isArray(parsed.storage)
+    ? parsed.storage
+    : parsed;
+  const entries = {};
+  for (const key of backupKeys) {
+    if (!Object.hasOwn(source, key)) continue;
+    const value = source[key];
+    if (value === null || value === undefined) continue;
+    if (key === 'adventurers-dice-theme') {
+      if (typeof value !== 'string' || !value.trim()) return null;
+      entries[key] = value.trim();
+    } else if (typeof value === 'string') {
+      try { JSON.parse(value); } catch { return null; }
+      entries[key] = value;
+    } else if (typeof value === 'object') {
+      entries[key] = JSON.stringify(value);
+    } else {
+      return null;
+    }
+  }
+  return Object.keys(entries).length ? entries : null;
+}
+
+if (typeof module !== 'undefined') module.exports = { rollTwice, rollComponents, loadCharacters, savedRollPart, savedRollType, parseCharacterImport, parseBackupPayload };
 if (typeof document !== 'undefined') initialize();
 
 function initialize() {
@@ -490,7 +523,7 @@ function initialize() {
     for (const id of [...standalonePages, 'character']) byId(id).hidden = id !== page;
     if (page === 'arena' && !arenaLoaded) {
       const script = element('script');
-      script.src = './arena.js?v=2026-launch-3';
+      script.src = './arena.js?v=2026-pwa-2';
       script.addEventListener('error', () => {
         arenaLoaded = false;
         byId('arena-game').textContent = 'The arena could not load. Try opening it again.';
@@ -518,8 +551,9 @@ function initialize() {
   }
 
   function showResult(id, title, components) {
+    const result = byId(id)?.querySelector('.result-content');
+    if (!result) return;
     const { rows, total } = rollComponents(components);
-    const result = byId(id).querySelector('.result-content');
     const summary = element('div', '', 'total');
     summary.append(element('div', title), element('strong', total));
     result.replaceChildren(summary);
@@ -1328,6 +1362,73 @@ function initialize() {
     selectCharacter(index);
     openCharacterBasics();
     byId('character-details').focus();
+  });
+
+  const backupStatus = byId('backup-status');
+
+  byId('export-backup')?.addEventListener('click', () => {
+    const storage = {};
+    try {
+      for (const key of backupKeys) {
+        const raw = localStorage.getItem(key);
+        if (raw === null) continue;
+        if (key === 'adventurers-dice-theme') storage[key] = raw;
+        else {
+          try { storage[key] = JSON.parse(raw); } catch { storage[key] = raw; }
+        }
+      }
+    } catch {
+      if (backupStatus) backupStatus.textContent = 'Could not read browser storage to export a backup.';
+      return;
+    }
+    const payload = {
+      app: 'Are You Bored Dice Roller',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      storage,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `are-you-bored-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    if (backupStatus) backupStatus.textContent = 'Backup exported as JSON.';
+  });
+
+  byId('import-backup-input')?.addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    let rawText;
+    try {
+      rawText = await file.text();
+    } catch {
+      if (backupStatus) backupStatus.textContent = 'Could not read that backup file.';
+      return;
+    }
+    const entries = parseBackupPayload(rawText);
+    if (!entries) {
+      if (backupStatus) backupStatus.textContent = 'Invalid backup file. Choose a JSON backup exported from Are You Bored Dice Roller.';
+      return;
+    }
+    const labels = [];
+    if (entries['adventurers-dice-v1']) labels.push('characters, rolls, and notes');
+    if (entries['adventurers-dice-arena-v1']) labels.push('Are You Bored? arena progress');
+    if (entries['adventurers-dice-theme']) labels.push('theme');
+    if (!window.confirm(`Overwrite your current ${labels.join(', ')} with “${file.name}”?`)) {
+      if (backupStatus) backupStatus.textContent = 'Backup import canceled.';
+      return;
+    }
+    try {
+      for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value);
+    } catch {
+      byId('storage-error').hidden = false;
+      if (backupStatus) backupStatus.textContent = 'Could not write backup to browser storage.';
+      return;
+    }
+    location.reload();
   });
 
   window.addEventListener('hashchange', () => showPage(true));

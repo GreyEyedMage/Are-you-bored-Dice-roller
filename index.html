@@ -4,16 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0b1c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dice Roller">
   <title>Are You Bored Dice Roller</title>
-  <link rel="stylesheet" href="./styles.css?v=2026-launch-3">
-  <link rel="stylesheet" href="./themes.css?v=2026-launch-3">
-  <script src="./themes.js?v=2026-launch-3" defer></script>
-  <script src="./app.js?v=2026-launch-3" defer></script>
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2026-pwa-2">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2026-pwa-2">
+  <link rel="manifest" href="./manifest.json?v=2026-pwa-2">
+  <link rel="stylesheet" href="./styles.css?v=2026-pwa-2">
+  <link rel="stylesheet" href="./themes.css?v=2026-pwa-2">
+  <script src="./themes.js?v=2026-pwa-2" defer></script>
+  <script src="./app.js?v=2026-pwa-2" defer></script>
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="brand" href="#arena"><span class="brand-mark" aria-hidden="true">✦</span> Are You Bored Dice Roller</a>
+      <a class="brand" href="#roller"><span class="brand-mark" aria-hidden="true"><img src="./icon-192.png?v=2026-pwa-2" alt=""></span> Are You Bored Dice Roller</a>
       <div id="menu-shell" class="menu-shell">
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Main menu" aria-expanded="false" aria-controls="main-navigation"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
         <nav id="main-navigation" class="main-navigation" aria-label="Main" hidden>
@@ -216,6 +223,16 @@
       <div id="arena-game"><p class="muted" role="status">Opening the arena…</p></div>
     </section>
   </main>
-  <footer>Characters, saved actions, notes, themes, and arena progress are stored in this browser.</footer>
+  <footer>
+    <p>Characters, saved actions, notes, themes, and arena progress are stored in this browser.</p>
+    <div class="backup-controls">
+      <button id="export-backup" class="secondary" type="button">Export backup (JSON)</button>
+      <label class="file-upload-label backup-import-label">
+        <span>Import backup (JSON)</span>
+        <input id="import-backup-input" type="file" accept=".json,application/json">
+      </label>
+    </div>
+    <p id="backup-status" class="muted" role="status"></p>
+  </footer>
 </body>
 </html>

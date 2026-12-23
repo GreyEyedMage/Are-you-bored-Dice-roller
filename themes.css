@@ -210,7 +210,7 @@
 [data-theme] :is(.brand, h1, h2, .total strong) { font-family: var(--theme-heading, Georgia, serif); }
 :root[data-theme]:not([data-theme="default"]) .masthead { background: var(--theme-header); }
 :root[data-theme]:not([data-theme="default"]) .panel { border-radius: var(--theme-radius, .9rem); }
-:root[data-theme]:not([data-theme="default"]) .brand-mark { border-color: var(--border); background: var(--theme-tile); }
+:root[data-theme]:not([data-theme="default"]) .brand-mark { background: transparent; }
 :root[data-theme]:not([data-theme="default"]) :is(button, .roll-modes button, .character-nav a, .file-upload-label) {
   color: var(--theme-ink); background: var(--theme-tile); border-color: var(--border);
 }
@@ -323,6 +323,13 @@ main > section:not(.arena-page) .panel:not(.result) {
 @media (max-width: 47rem) {
   .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .roller-sticker { top: 1rem; bottom: auto; right: -.25rem; width: clamp(7.5rem, 28vw, 12.5rem); }
+}
+@media (min-width: 64rem) {
+  .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .theme-choice-preview { min-height: 5.75rem; }
+  .theme-choice-preview .die-icon { width: 2.35rem; }
+  #roller .page-heading h1 { padding-inline-end: 7.5rem; }
+  .roller-sticker { top: .65rem; bottom: auto; right: 0; width: 7.5rem; }
 }
 @media (max-width: 28rem) {
   .theme-grid { gap: .6rem; }
