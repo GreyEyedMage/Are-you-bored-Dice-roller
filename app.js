@@ -523,7 +523,7 @@ function initialize() {
     for (const id of [...standalonePages, 'character']) byId(id).hidden = id !== page;
     if (page === 'arena' && !arenaLoaded) {
       const script = element('script');
-      script.src = './arena.js?v=2026-pwa-2';
+      script.src = './arena.js?v=2026-pwa-3';
       script.addEventListener('error', () => {
         arenaLoaded = false;
         byId('arena-game').textContent = 'The arena could not load. Try opening it again.';

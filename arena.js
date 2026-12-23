@@ -1,7 +1,7 @@
 'use strict';
 
 // Keep aligned with ?v= cache-busting tags in index.html and app.js.
-const arenaAssetVersion = '2026-pwa-2';
+const arenaAssetVersion = '2026-pwa-3';
 
 const arenaStats = [
   { key: 'power', name: 'Power', detail: 'Stronger strikes. Stagger can trigger every three rounds, or every five against undead bosses.', perks: ['Strong Strikes have a 40% chance to halve the next enemy Quick Strike.', 'The stagger chance rises to 70%.', 'Strong Strikes always stagger when stagger is ready.', 'Stagger cancels the next enemy Quick Strike.'] },
